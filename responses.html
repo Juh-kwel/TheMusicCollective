@@ -8,119 +8,20 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-	<style>
-		:root { color-scheme: dark; --ink: #f5eee4; --paper: #17131b; --crimson: #e3697d; --gold: #f3bc58; --muted: #c2b7c2; --line: #493743; }
-		* { box-sizing: border-box; }
-		body { margin: 0; background-color: var(--paper); background-image: radial-gradient(rgba(243, 188, 88, .08) .7px, transparent .7px); background-size: 16px 16px; color: var(--ink); font-family: "DM Sans", sans-serif; }
-		a { color: inherit; }
-		.site-header { align-items: center; background: rgba(23, 19, 27, .96); display: flex; justify-content: space-between; margin: 0 auto; max-width: 1240px; min-height: 78px; padding: 14px 32px; }
-		.brand { font-size: 13px; font-weight: 700; letter-spacing: 1.4px; line-height: 1.35; text-decoration: none; }
-		.brand span { color: var(--crimson); }
-		nav { display: flex; gap: 22px; }
-		nav a { font-size: 13px; font-weight: 600; text-decoration: none; }
-		main { margin: 0 auto; max-width: 1080px; padding: 52px 32px 88px; }
-		.heading { align-items: end; border-bottom: 1px solid var(--line); display: flex; gap: 24px; justify-content: space-between; padding-bottom: 26px; }
-		.eyebrow { color: var(--crimson); font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
-		h1, h2 { font-family: "Playfair Display", Georgia, serif; }
-		h1 { font-size: 48px; line-height: 1.08; margin: 10px 0; }
-		.summary { color: var(--muted); font-size: 14px; margin: 0; }
-		.button { background: var(--crimson); border: 0; color: white; cursor: pointer; display: inline-block; font: inherit; font-size: 12px; font-weight: 700; padding: 13px 16px; text-decoration: none; }
-		.button:hover, .button:focus-visible { background: var(--ink); }
-		.stats { border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 28px; }
-		.stat { border-right: 1px solid var(--line); padding: 20px 18px 20px 0; }
-		.stat + .stat { padding-left: 22px; }
-		.stat:last-child { border-right: 0; }
-		.stat strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 30px; }
-		.stat span { color: var(--muted); font-size: 12px; }
-		.calendar { border-bottom: 1px solid var(--line); margin: 0 0 34px; padding: 0 0 30px; }
-		.calendar-heading { align-items: center; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; margin-bottom: 16px; }
-		.calendar-heading h2 { font-size: 28px; margin: 0; }
-		.calendar-controls { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; }
-		.calendar-button { background: rgba(255,255,255,.72); border: 1px solid var(--line); color: var(--ink); cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; min-height: 40px; padding: 9px 12px; }
-		.calendar-button:hover, .calendar-button:focus-visible { background: white; border-color: var(--crimson); }
-		.calendar-select { min-height: 40px; }
-		.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-		.calendar-weekday { color: var(--muted); font-size: 11px; font-weight: 700; padding: 10px 8px; text-align: right; text-transform: uppercase; }
-		.calendar-day { background: rgba(255,255,255,.55); border: 1px solid var(--line); min-height: 112px; min-width: 0; padding: 8px; }
-		.calendar-day + .calendar-day { border-left: 0; }
-		.calendar-day.is-outside { background: rgba(225,218,229,.45); color: #8b8190; }
-		.calendar-day.is-today { box-shadow: inset 0 0 0 2px var(--gold); }
-		.calendar-date { display: block; font-size: 12px; font-weight: 700; margin-bottom: 7px; text-align: right; }
-		.calendar-events { display: grid; gap: 4px; }
-		.calendar-event { background: #f7edcf; border: 0; border-left: 3px solid #b78021; color: #503c14; cursor: pointer; display: grid; font: inherit; gap: 2px; min-width: 0; padding: 5px 6px; text-align: left; width: 100%; }
-		.calendar-event.is-confirmed { background: #e2f0e7; border-left-color: #28744a; color: #194b30; }
-		.calendar-event:hover, .calendar-event:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
-		.event-time, .event-title { display: block; font-size: 10px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-		.event-title { font-weight: 700; }
-		.calendar-legend { align-items: center; color: var(--muted); display: flex; flex-wrap: wrap; font-size: 12px; gap: 16px; margin-top: 12px; }
-		.legend-item { align-items: center; display: inline-flex; gap: 7px; }
-		.legend-swatch { background: #e2f0e7; border-left: 3px solid #28744a; height: 14px; width: 14px; }
-		.legend-swatch.preview { background: #f7edcf; border-color: #b78021; }
-		.toolbar { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-bottom: 18px; }
-		.view-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 14px; }
-		.view-tab { background: transparent; border: 1px solid var(--line); color: var(--ink); cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; min-height: 42px; padding: 9px 14px; }
-		.view-tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: white; }
-		.view-tab:focus-visible, .secondary-button:focus-visible, .danger-button:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
-		.trash-note { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
-		.archive-note { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
-		.filters { display: flex; flex: 1; flex-wrap: wrap; gap: 10px; }
-		input, select { background: rgba(255,255,255,.72); border: 1px solid #bfb0c5; border-radius: 2px; color: var(--ink); font: inherit; min-height: 42px; padding: 9px 11px; }
-		input { flex: 1; min-width: 210px; }
-		select:focus, input:focus { border-color: var(--crimson); outline: 2px solid rgba(146,27,61,.18); }
-		#request-list { display: grid; gap: 14px; }
-		.request { background: rgba(255,255,255,.75); border: 1px solid var(--line); border-left: 4px solid #bb8530; padding: 22px 24px; }
-		.request[data-status="Accepted"] { border-left-color: #28744a; }
-		.request[data-status="Declined"] { border-left-color: #8b4b53; }
-		.request[data-status="Considering"] { border-left-color: #386b83; }
-		.request-top { align-items: start; display: flex; gap: 18px; justify-content: space-between; }
-		.request h2 { font-size: 24px; margin: 0 0 5px; }
-		.request-meta { color: var(--muted); font-size: 13px; line-height: 1.7; }
-		.status-control { display: grid; gap: 6px; min-width: 150px; }
-		.request-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; }
-		.secondary-button, .danger-button { border: 1px solid var(--line); cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; min-height: 40px; padding: 9px 12px; }
-		.secondary-button { background: white; color: var(--ink); }
-		.danger-button { background: #8b283c; border-color: #8b283c; color: white; }
-		.secondary-button:hover { background: #e8e0eb; }
-		.danger-button:hover { background: #681b2b; }
-		.trash-expiry { color: var(--muted); font-size: 12px; line-height: 1.5; }
-		.status-control label, .detail-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-		.details { border-top: 1px solid var(--line); display: grid; gap: 18px 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; padding-top: 18px; }
-		.detail { min-width: 0; }
-		.detail-label { display: block; margin-bottom: 5px; }
-		.detail-value { font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
-		.detail-value a { color: var(--crimson); }
-		.empty, .error { color: var(--muted); padding: 34px 0; }
-		footer { align-items: center; background: var(--crimson); color: white; display: flex; justify-content: space-between; padding: 22px max(32px, calc((100vw - 1176px) / 2)); }
-		footer p { font-size: 12px; margin: 0; }
-		footer a { color: var(--gold); font-size: 12px; font-weight: 700; }
-		@media (max-width: 700px) { .site-header { align-items: flex-start; flex-direction: column; gap: 14px; padding: 18px 22px; } main { padding: 38px 22px 62px; } .heading { align-items: flex-start; flex-direction: column; } h1 { font-size: 40px; } .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stat { padding-right: 8px; } .stat + .stat { padding-left: 10px; } .stat strong { font-size: 25px; } .request { padding: 18px; } .request-top { flex-direction: column; } .details { grid-template-columns: repeat(2, minmax(0, 1fr)); } footer { align-items: flex-start; flex-direction: column; gap: 10px; padding: 20px 22px; } }
-		@media (max-width: 420px) { .details { grid-template-columns: 1fr; } }
-		@media (max-width: 700px) { .calendar-heading { align-items: flex-start; flex-direction: column; } .calendar-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); } .calendar-weekday { font-size: 9px; padding: 8px 2px; text-align: center; } .calendar-day { min-height: 76px; padding: 4px; } .calendar-date { font-size: 10px; margin-bottom: 4px; } .calendar-event { border-left-width: 2px; padding: 3px; } .event-time { display: none; } .event-title { font-size: 9px; } }
-		@media (max-width: 420px) { .calendar-day { min-height: 62px; padding: 2px; } .calendar-event { padding: 2px; } .event-title { font-size: 8px; } }
-		nav a:hover, nav a:focus-visible { color: var(--gold); }
-		.button { background: #8d3048; color: #fff7ed; }
-		.button:hover, .button:focus-visible { background: var(--crimson); }
-		.calendar-button, input, select { background: #211824; border-color: #594453; color: var(--ink); }
-		.calendar-button:hover, .calendar-button:focus-visible { background: #302337; border-color: var(--gold); }
-		.calendar-day { background: #211824; }
-		.calendar-day.is-outside { background: #19151d; color: #948795; }
-		.calendar-event { background: #44351e; border-left-color: var(--gold); color: #fff0c4; }
-		.calendar-event.is-confirmed { background: #1d3528; border-left-color: #63b482; color: #d7f1df; }
-		.legend-swatch { background: #1d3528; border-left-color: #63b482; }
-		.legend-swatch.preview { background: #44351e; border-color: var(--gold); }
-		.view-tab { background: transparent; color: var(--ink); }
-		.view-tab[aria-pressed="true"] { background: #8d3048; border-color: #8d3048; color: white; }
-		.view-tab:focus-visible, .secondary-button:focus-visible, .danger-button:focus-visible { outline-color: var(--gold); }
-		.request { background: #211824; border-color: var(--line); }
-		.secondary-button { background: #302337; border-color: #594453; color: var(--ink); }
-		.secondary-button:hover { background: #44334b; }
-		footer { background: #211824; }
-	</style>
+	<link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="page-dashboard">
 	<header class="site-header">
-		<div class="brand">THE<br><span>MUSIC COLLECTIVE</span></div>
-	</header>
+    <a class="brand" href="index.html">THE<br><span>MUSIC COLLECTIVE</span></a>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="jazz.html">Live clips</a>
+		<a href="repertoire.html">Repertoire</a>
+        <a href="estimator.html">Packages & Rates</a>
+        <a href="jazzcontact.html">Book us</a>
+        <a href="responses.html">Band Dashboard</a>
+    </nav>
+</header>
 	<main>
 		<section class="heading">
 			<div><span class="eyebrow">Booking inbox</span><h1>Gig requests</h1><p class="summary" id="result-count">Loading requests...</p></div>

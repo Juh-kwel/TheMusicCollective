@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17131b">
+    <meta name="description" content="Estimate booking rates and band packages for The music Collective.">
+    <title>Packages & Estimator | The music Collective</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-estimator">
+    <header class="site-header">
+        <a class="brand" href="index.html">THE<br><span>MUSIC COLLECTIVE</span></a>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="jazz.html">Live clips</a>
+            <a href="estimator.html" aria-current="page">Packages & Rates</a>
+            <a href="jazzcontact.html">Book us</a>
+            <a href="responses.html">Band Dashboard</a>
+        </nav>
+    </header>
+
+    <main>
+        <span class="eyebrow">Flexible lineups · $75 per musician / hr</span>
+        <h1>Packages & Gig Estimator</h1>
+        <p class="lede">Our full ensemble is 8 musicians, and standard gigs are priced around $75 per musician per hour. Need a smaller setup to fit your space or budget? Pick a lineup below and calculate an instant estimate.</p>
+
+        <section class="package-grid" aria-label="Band packages">
+            <article class="package-card" data-card="core4">
+                <img src="albums.jpg" alt="Core 4 Basic Package setup">
+                <div class="package-body">
+                    <span class="package-rate">4 Musicians · $300 / hr</span>
+                    <h2>Core 4 Basic Package</h2>
+                    <p>Tight, laid-back instrumental grooves for dinners, mixers, and intimate campus events.</p>
+                    <ul class="package-list">
+                        <li>Keys</li>
+                        <li>Drums</li>
+                        <li>Bass</li>
+                        <li>Guitar <strong>or</strong> Saxophone</li>
+                    </ul>
+                    <button class="button select-pkg" type="button" data-select="core4">Select Core 4</button>
+                </div>
+            </article>
+
+            <article class="package-card" data-card="sixpiece">
+                <img src="letterman.jpg" alt="Core 4 plus Singer and Sax package">
+                <div class="package-body">
+                    <span class="package-rate">6 Musicians · $450 / hr</span>
+                    <h2>Core 4 + Vocals & Sax</h2>
+                    <p>Our most popular middle option—full rhythm section energy backed by live vocals and horn leads.</p>
+                    <ul class="package-list">
+                        <li>Core 4 (Keys, Drums, Bass, Guitar)</li>
+                        <li>1 Lead Vocalist</li>
+                        <li>1 Saxophone</li>
+                    </ul>
+                    <button class="button select-pkg" type="button" data-select="sixpiece">Select 6-Piece</button>
+                </div>
+            </article>
+
+            <article class="package-card is-selected" data-card="fullband">
+                <img src="birmingham.jpg" alt="Full 8-piece band package">
+                <div class="package-body">
+                    <span class="package-rate">8 Musicians · $600 / hr</span>
+                    <h2>Full Band Package</h2>
+                    <p>The complete Tuskegee Collective sound with layered harmonies and a full horn presence.</p>
+                    <ul class="package-list">
+                        <li>Core 4 (Keys, Drums, Bass, Guitar)</li>
+                        <li>Both Saxophones</li>
+                        <li>Both Vocalists</li>
+                    </ul>
+                    <button class="button select-pkg" type="button" data-select="fullband">Select Full Band</button>
+                </div>
+            </article>
+        </section>
+
+        <section class="estimator-shell" aria-labelledby="calc-heading">
+            <form class="estimator-form" id="estimator-form">
+                <h2 id="calc-heading" style="margin: 0;">Build Your Estimate</h2>
+
+                <div class="field">
+                    <label for="package-select">Band Package</label>
+                    <select id="package-select">
+                        <option value="core4">Core 4 Basic Package (4 musicians — $300/hr)</option>
+                        <option value="sixpiece">Core 4 + Vocals & Sax (6 musicians — $450/hr)</option>
+                        <option value="fullband" selected>Full Band Package (8 musicians — $600/hr)</option>
+                    </select>
+                </div>
+
+                <div class="field" id="core4-choice-wrap" hidden>
+                    <label for="core4-fourth">4th Instrument Choice (Core 4 only)</label>
+                    <select id="core4-fourth">
+                        <option value="Guitar">Guitar</option>
+                        <option value="Saxophone">Saxophone</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="hours-input">Performance Length (Hours)</label>
+                    <input id="hours-input" type="number" min="1" max="6" step="0.5" value="2">
+                </div>
+
+                <div class="field">
+                    <label for="travel-select">Event Location</label>
+                    <select id="travel-select">
+                        <option value="0">Tuskegee / Campus ($0 travel)</option>
+                        <option value="75">Auburn / Opelika / Montgomery (+$75 travel)</option>
+                        <option value="150">Birmingham / Statewide (+$150 travel)</option>
+                    </select>
+                </div>
+            </form>
+
+            <aside class="quote-box" aria-live="polite">
+                <span class="eyebrow">Instant Estimate</span>
+                <h2 id="quote-package-name">Full Band Package</h2>
+                <div class="quote-line"><span>Lineup</span><strong id="quote-lineup">8 musicians</strong></div>
+                <div class="quote-line"><span>Performance fee</span><strong id="quote-base">$1,200</strong></div>
+                <div class="quote-line"><span>Estimated travel</span><strong id="quote-travel">$0</strong></div>
+                <div class="quote-total">
+                    <span>Estimated Total</span>
+                    <strong id="quote-total">$1,200</strong>
+                </div>
+                <div class="quote-line"><span>20% Booking Deposit</span><strong id="quote-deposit">$240</strong></div>
+                <p class="quote-note">Estimates are based on $75/musician/hr. Final pricing is confirmed once your request is reviewed.</p>
+                <a class="button" href="jazzcontact.html" style="text-align: center;">Request This Package</a>
+            </aside>
+        </section>
+
+        <section class="table-section" aria-labelledby="compare-heading">
+            <h2 id="compare-heading">Package Comparison</h2>
+            <div class="table-wrap">
+                <table class="rate-table">
+                    <thead>
+                        <tr>
+                            <th>Package</th>
+                            <th>Musicians</th>
+                            <th>Lineup</th>
+                            <th>Hourly Rate</th>
+                            <th>2-Hour Event</th>
+                            <th>20% Deposit (2 hr)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Core 4 Basic Package</td>
+                            <td>4</td>
+                            <td>Keys, Drums, Bass, Guitar or Sax</td>
+                            <td>$300 / hr</td>
+                            <td>$600</td>
+                            <td>$120</td>
+                        </tr>
+                        <tr>
+                            <td>Core 4 + Vocals & Sax</td>
+                            <td>6</td>
+                            <td>Core 4 (Guitar) + 1 Singer + 1 Sax</td>
+                            <td>$450 / hr</td>
+                            <td>$900</td>
+                            <td>$180</td>
+                        </tr>
+                        <tr>
+                            <td>Full Band Package</td>
+                            <td>8</td>
+                            <td>Core 4 + Both Saxes + Both Singers</td>
+                            <td>$600 / hr</td>
+                            <td>$1,200</td>
+                            <td>$240</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>THE MUSIC COLLECTIVE · T U U KNOW!</p>
+        <a href="jazzcontact.html">Book the Collective →</a>
+    </footer>
+
+    <script>
+        const packages = {
+            core4: { name: "Core 4 Basic Package", musicians: 4, rate: 300 },
+            sixpiece: { name: "Core 4 + Vocals & Sax", musicians: 6, rate: 450 },
+            fullband: { name: "Full Band Package", musicians: 8, rate: 600 }
+        };
+
+        const pkgSelect = document.getElementById("package-select");
+        const core4Wrap = document.getElementById("core4-choice-wrap");
+        const core4Fourth = document.getElementById("core4-fourth");
+        const hoursInput = document.getElementById("hours-input");
+        const travelSelect = document.getElementById("travel-select");
+        const cards = document.querySelectorAll(".package-card");
+
+        function money(amount) {
+            return "$" + Math.round(amount).toLocaleString();
+        }
+
+        function updateEstimate() {
+            const key = pkgSelect.value;
+            const pkg = packages[key];
+            const hours = Math.max(1, Number(hoursInput.value) || 1);
+            const travel = Number(travelSelect.value) || 0;
+            const base = pkg.rate * hours;
+            const total = base + travel;
+            const deposit = total * 0.2;
+
+            core4Wrap.hidden = key !== "core4";
+            document.getElementById("quote-package-name").textContent = pkg.name;
+            document.getElementById("quote-lineup").textContent = key === "core4"
+                ? `4 musicians (with ${core4Fourth.value})`
+                : `${pkg.musicians} musicians`;
+            document.getElementById("quote-base").textContent = `${money(base)} (${hours} hr)`;
+            document.getElementById("quote-travel").textContent = money(travel);
+            document.getElementById("quote-total").textContent = money(total);
+            document.getElementById("quote-deposit").textContent = money(deposit);
+
+            cards.forEach((card) => {
+                card.classList.toggle("is-selected", card.dataset.card === key);
+            });
+        }
+
+        document.querySelectorAll(".select-pkg").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                pkgSelect.value = btn.dataset.select;
+                updateEstimate();
+                document.getElementById("estimator-form").scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+        });
+
+        pkgSelect.addEventListener("change", updateEstimate);
+        core4Fourth.addEventListener("change", updateEstimate);
+        hoursInput.addEventListener("input", updateEstimate);
+        travelSelect.addEventListener("change", updateEstimate);
+        updateEstimate();
+    </script>
+</body>
+</html>
